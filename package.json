@@ -1,6 +1,6 @@
 {
-  "name": "code-weather",
-  "displayName": "Code Weather",
+  "name": "code-weather-forecast",
+  "displayName": "Code Weather Forecast",
   "description": "A weather forecast for your code: ☀️ clean, 🌧️ getting messy, ⛈️ nobody touch this. Complexity + git churn, right above every function.",
   "version": "0.1.1",
   "publisher": "aymendev",

@@ -1,4 +1,4 @@
-# ⛅ Code Weather
+# ⛅ Code Weather Forecast
 
 **A weather forecast for your code.** Every function gets a forecast right above it, based on how complex it is and how often it changes in git.
 
