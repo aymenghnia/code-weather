@@ -1,0 +1,151 @@
+{
+  "name": "code-weather",
+  "displayName": "Code Weather",
+  "description": "A weather forecast for your code: ☀️ clean, 🌧️ getting messy, ⛈️ nobody touch this. Complexity + git churn, right above every function.",
+  "version": "0.1.1",
+  "publisher": "aymendev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aymenghnia/code-weather.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aymenghnia/code-weather/issues"
+  },
+  "homepage": "https://github.com/aymenghnia/code-weather#readme",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1E3A5F",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "complexity",
+    "code health",
+    "git",
+    "churn",
+    "hotspots",
+    "technical debt",
+    "codelens",
+    "weather",
+    "fun"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeWeather.showReport",
+        "title": "Show Repo Forecast",
+        "category": "Code Weather"
+      },
+      {
+        "command": "codeWeather.refresh",
+        "title": "Refresh Forecast",
+        "category": "Code Weather"
+      },
+      {
+        "command": "codeWeather.toggleLenses",
+        "title": "Toggle Forecasts Above Functions",
+        "category": "Code Weather"
+      },
+      {
+        "command": "codeWeather.fileForecast",
+        "title": "Stormiest Functions in This File",
+        "category": "Code Weather"
+      }
+    ],
+    "configuration": {
+      "title": "Code Weather",
+      "properties": {
+        "codeWeather.lens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a forecast above each function."
+        },
+        "codeWeather.lens.minLevel": {
+          "type": "string",
+          "enum": [
+            "sunny",
+            "fair",
+            "cloudy",
+            "rain",
+            "storm"
+          ],
+          "enumDescriptions": [
+            "Show every forecast, even clear skies.",
+            "Hide only ☀️ Sunny functions.",
+            "Show ⛅ Cloudy and worse.",
+            "Show 🌧️ Rain and ⛈️ Storm only.",
+            "Only warn about ⛈️ Storms."
+          ],
+          "default": "sunny",
+          "description": "Only show forecasts at or above this level."
+        },
+        "codeWeather.lens.style": {
+          "type": "string",
+          "enum": [
+            "full",
+            "compact",
+            "icon"
+          ],
+          "enumDescriptions": [
+            "⛈️ Storm — Nobody touch this. (cx 23 · 180 lines · 14 commits)",
+            "⛈️ Storm · cx 23 · 14 commits",
+            "⛈️"
+          ],
+          "default": "full",
+          "description": "How much detail the forecast above each function shows."
+        },
+        "codeWeather.git.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use git history (blame and log) to factor churn into the forecast."
+        },
+        "codeWeather.git.recentDays": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "description": "Commits newer than this many days count as recent activity."
+        },
+        "codeWeather.repo.windowDays": {
+          "type": "number",
+          "default": 180,
+          "minimum": 7,
+          "description": "How far back the repo forecast looks in git history."
+        },
+        "codeWeather.repo.maxFiles": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 10,
+          "description": "Maximum number of files scanned for the repo forecast."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test test/engine.test.js",
+    "icon": "node scripts/make-icon.js",
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies && ovsx publish *.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "ovsx": "^0.10.0",
+    "typescript": "^5.4.0"
+  }
+}
